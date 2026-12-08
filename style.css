@@ -1,0 +1,629 @@
+:root {
+  color-scheme: dark;
+  --page-bg: #080b08;
+  --text: #f5f5f0;
+  --muted: rgba(245, 245, 240, 0.64);
+  --brand-green: #9fd255;
+  --brand-sand: #d0b697;
+  --ink: #10130c;
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  min-height: 100%;
+}
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(159, 210, 85, 0.12),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 5% 100%,
+      rgba(208, 182, 151, 0.09),
+      transparent 42%
+    ),
+    var(--page-bg);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue",
+    sans-serif;
+  cursor: none;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+header {
+  position: absolute;
+  z-index: 2;
+  top: 2.8rem;
+  left: 4.5rem;
+}
+header .brand {
+  font-size: 2.35rem;
+}
+.brand-dot {
+  color: var(--brand-green);
+}
+.header-caption {
+  margin-top: 0.65rem;
+  color: rgba(245, 245, 240, 0.42);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+body:not(.ready) #brand {
+  visibility: hidden;
+}
+
+.home {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8.5rem 7vw 4rem;
+}
+.welcome {
+  width: min(100%, 1400px);
+  margin: 0 auto 2.15rem;
+}
+.section-kicker {
+  margin-bottom: 0.85rem;
+  color: var(--brand-green);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+.welcome h2 {
+  font-size: clamp(2.5rem, 4.2vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+.welcome h2 span {
+  color: var(--brand-sand);
+}
+
+.cards {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2vw, 2rem);
+  align-items: center;
+  perspective: 1400px;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.28 / 1;
+  min-height: 270px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.55rem;
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+  background: #171923;
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  transform: translateZ(0);
+  transition:
+    transform 0.55s var(--ease),
+    box-shadow 0.55s var(--ease),
+    border-color 0.4s ease,
+    filter 0.45s ease,
+    opacity 0.45s ease;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.17),
+    transparent 28%,
+    transparent 72%,
+    rgba(255, 255, 255, 0.05)
+  );
+  opacity: 0.6;
+}
+.card-art,
+.card-shade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.card-art {
+  z-index: 0;
+}
+.card-shade {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 6, 12, 0.76) 0%,
+      rgba(5, 6, 12, 0.28) 64%,
+      rgba(5, 6, 12, 0.04) 100%
+    ),
+    linear-gradient(0deg, rgba(5, 6, 12, 0.78), transparent 68%);
+}
+
+/* Las marcas de YouTube y Stremio mantienen sus colores reconocibles. */
+.youtube {
+  background:
+    radial-gradient(
+      ellipse at 76% 30%,
+      rgba(255, 100, 93, 0.95),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 90% 88%,
+      rgba(100, 10, 28, 0.95),
+      transparent 48%
+    ),
+    linear-gradient(130deg, #ed2438, #801326 72%, #3b0c1d);
+}
+.stremio {
+  background:
+    radial-gradient(
+      ellipse at 82% 25%,
+      rgba(180, 133, 255, 0.9),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 75% 100%,
+      rgba(42, 28, 108, 0.95),
+      transparent 50%
+    ),
+    linear-gradient(130deg, #5334a8, #25164f 70%, #111027);
+}
+.youtube-mark {
+  position: absolute;
+  width: 31%;
+  aspect-ratio: 1.42;
+  top: 17%;
+  right: 13%;
+  display: grid;
+  place-items: center;
+  border-radius: 24%;
+  background: linear-gradient(145deg, #fff, #e9e9ee);
+  box-shadow: 0 24px 55px rgba(20, 0, 0, 0.28);
+  transform: rotate(-9deg);
+}
+.youtube-mark span {
+  width: 0;
+  height: 0;
+  margin-left: 5%;
+  border-top: 1.05rem solid transparent;
+  border-bottom: 1.05rem solid transparent;
+  border-left: 1.65rem solid #e92336;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12));
+}
+.stremio-mark {
+  position: absolute;
+  top: 12%;
+  right: 15%;
+  width: 29%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5%;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 28%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.04)
+  );
+  box-shadow:
+    0 24px 60px rgba(5, 0, 30, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  transform: rotate(9deg);
+}
+.stremio-mark i {
+  display: block;
+  width: 11%;
+  height: 36%;
+  border-radius: 99px;
+  background: linear-gradient(#fff, #d9c9ff);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+}
+.stremio-mark i:nth-child(2) {
+  height: 52%;
+}
+.art-orbit {
+  position: absolute;
+  display: block;
+  width: 65%;
+  aspect-ratio: 1;
+  right: -4%;
+  top: -43%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  transform: rotate(-25deg) scaleY(0.48);
+}
+.orbit-two {
+  width: 82%;
+  right: -13%;
+  top: -33%;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Sandres TV: identidad de marca en verde y arena. */
+/* Sandres TV - Coral */
+.sandres {
+  background:
+    radial-gradient(
+      ellipse at 78% 23%,
+      rgba(255, 255, 255, 0.32),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 85% 100%,
+      rgba(130, 25, 48, 0.85),
+      transparent 52%
+    ),
+    linear-gradient(130deg, #ff5d73, #c83e59 68%, #76283d);
+}
+.sandres-halo {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  right: 2%;
+  top: -4%;
+  border-radius: 50%;
+  background: rgba(208, 182, 151, 0.28);
+  filter: blur(25px);
+}
+.sandres-mark {
+  position: absolute;
+  z-index: 1;
+  top: 7%;
+  right: 12%;
+  font-family: "Arial Rounded MT Bold", "Avenir Next", system-ui, sans-serif;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.9;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.12em;
+  padding-right: 0.12em;
+  color: var(--brand-sand);
+  background: linear-gradient(145deg, #f0dfc9 5%, #d0b697 42%, #9fd255 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 18px 22px rgba(25, 39, 13, 0.34));
+  transform: rotate(-8deg);
+}
+.sandres-wordmark {
+  position: absolute;
+  z-index: 1;
+  top: 48%;
+  right: 9%;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(0.75rem, 1.35vw, 1.1rem);
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+.sandres-wordmark b {
+  color: var(--brand-sand);
+}
+
+.card-content {
+  z-index: 2;
+  position: absolute;
+  inset: auto 1.8rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.card-eyebrow {
+  margin-bottom: 0.65rem;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+}
+.card-title {
+  font-size: clamp(2.2rem, 3vw, 3.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.18);
+}
+.card-bottom {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.95rem;
+}
+.card-subtitle {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  font-weight: 500;
+}
+.launch {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* En televisión el foco debe ser grande, claro y visible desde el sofá. */
+.card:focus,
+.card:focus-visible {
+  z-index: 4;
+  transform: translateY(-12px) scale(1.055);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.56),
+    0 0 0 4px var(--brand-green),
+    0 0 34px rgba(159, 210, 85, 0.28);
+  filter: brightness(1.12) saturate(1.08);
+}
+.card:focus .launch,
+.card:focus-visible .launch {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translate(2px, -2px);
+}
+.cards:has(.card:focus) .card:not(:focus) {
+  opacity: 0.55;
+  filter: saturate(0.72) brightness(0.76);
+  transform: scale(0.975);
+}
+.home-footer {
+  width: min(100%, 1400px);
+  margin: 2.3rem auto 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: rgba(245, 245, 240, 0.4);
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+}
+.footer-line {
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brand-green), var(--brand-sand));
+}
+
+/* Entrada de las tarjetas tras la intro. */
+body:not(.ready) .card {
+  opacity: 0;
+}
+body.ready .card {
+  animation: rise 0.8s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 160ms);
+}
+body.instant .card {
+  animation: none;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(42px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Intro de marca con los nuevos colores. */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  overflow: hidden;
+  place-items: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(159, 210, 85, 0.17),
+      transparent 43%
+    ),
+    #080b08;
+}
+body.intro #intro {
+  display: grid;
+}
+.intro-glow {
+  position: absolute;
+  width: min(70vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(159, 210, 85, 0.2),
+    rgba(208, 182, 151, 0.08) 38%,
+    transparent 68%
+  );
+  filter: blur(24px);
+  opacity: 0;
+}
+.intro-lockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+}
+.intro-word {
+  font-size: clamp(5rem, 15vw, 11rem);
+  font-weight: 850;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+  color: #f5f5f0;
+}
+.intro-word span {
+  color: var(--brand-green);
+}
+.intro-rule {
+  width: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--brand-green),
+    var(--brand-sand),
+    transparent
+  );
+}
+.intro-tagline {
+  color: rgba(245, 245, 240, 0.6);
+  font-size: clamp(0.6rem, 0.9vw, 0.8rem);
+  font-weight: 750;
+  letter-spacing: 0.28em;
+  opacity: 0;
+}
+
+@media (min-width: 1500px) {
+  .home {
+    padding-left: 7vw;
+    padding-right: 7vw;
+  }
+  .card {
+    min-height: 330px;
+  }
+  .card-content {
+    inset: auto 2rem 2rem;
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .home {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+  .cards {
+    gap: 1rem;
+  }
+  .card {
+    min-height: 230px;
+  }
+  .card-content {
+    inset: auto 1.2rem 1.25rem;
+  }
+  .card-title {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+  }
+}
+@media (max-width: 760px) {
+  body {
+    overflow: auto;
+    cursor: auto;
+  }
+  header {
+    top: 1.6rem;
+    left: 1.4rem;
+  }
+  header .brand {
+    font-size: 1.9rem;
+  }
+  .header-caption {
+    font-size: 0.5rem;
+  }
+  .home {
+    min-height: 100svh;
+    padding: 8.5rem 1.25rem 2rem;
+    justify-content: center;
+  }
+  .welcome {
+    margin-bottom: 1.5rem;
+  }
+  .welcome h2 {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .card {
+    min-height: 190px;
+    aspect-ratio: 16 / 8.8;
+    border-radius: 1.15rem;
+  }
+  .card-content {
+    inset: auto 1.35rem 1.25rem;
+  }
+  .card-title {
+    font-size: 2.25rem;
+  }
+  .card-subtitle {
+    font-size: 0.72rem;
+  }
+  .youtube-mark {
+    width: 27%;
+    right: 13%;
+    top: 14%;
+  }
+  .stremio-mark {
+    width: 26%;
+    right: 15%;
+    top: 10%;
+  }
+  .sandres-mark {
+    font-size: 7.5rem;
+    right: 13%;
+    top: 4%;
+  }
+  .sandres-wordmark {
+    top: 50%;
+    right: 10%;
+  }
+  .home-footer {
+    margin-top: 1.5rem;
+    font-size: 0.48rem;
+  }
+  .card:focus,
+  .card:focus-visible {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
